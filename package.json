@@ -1,22 +1,66 @@
 {
-  "name": "nuwa-web",
+  "name": "nuwa-distiller",
   "version": "0.1.0",
   "private": true,
+  "main": "main.js",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "build:mac": "next build && rm -rf build-standalone && cp -R .next/standalone build-standalone && cp -R public build-standalone/public && cp -R .next/static build-standalone/.next/static && mv build-standalone/node_modules build-standalone/standalone_node_modules && electron-builder --mac",
+    "build:win": "next build && electron-builder --win"
   },
   "dependencies": {
+    "cheerio": "^1.2.0",
+    "duck-duck-scrape": "^2.2.7",
+    "epub2": "^3.0.2",
+    "framer-motion": "^12.40.0",
+    "google-sr": "^6.0.0",
+    "googlethis": "^1.8.0",
+    "lucide-react": "^1.16.0",
+    "mammoth": "^1.12.0",
     "next": "16.2.6",
+    "openai": "^6.39.0",
+    "pdf-parse": "^2.4.5",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "react-markdown": "^10.1.0",
+    "youtubei.js": "^17.0.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
+    "electron": "^42.2.0",
+    "electron-builder": "^26.8.1",
     "eslint": "^9",
     "eslint-config-next": "16.2.6",
     "tailwindcss": "^4"
+  },
+  "build": {
+    "appId": "com.nuwa.distiller",
+    "productName": "Nuwa Distiller",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "package.json",
+      ".next/standalone/**/*",
+      "public/**/*",
+      ".next/static/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "build-standalone",
+        "to": "standalone"
+      }
+    ],
+    "mac": {
+      "target": "zip",
+      "category": "public.app-category.productivity"
+    },
+    "win": {
+      "target": "nsis"
+    }
   }
 }

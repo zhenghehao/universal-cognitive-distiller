@@ -39,3 +39,13 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# electron-builder & Next standalone builds
+/build-standalone/
+/dist/
+/round_icon.py
+/restore_page.py
+/reconstruct_page.py
+/find_1206.py
+/read_chunk.py
+/generate_clean_page.py
